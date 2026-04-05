@@ -1,0 +1,49 @@
+{
+  "entities": {
+    "Room": {
+      "title": "Game Room",
+      "description": "A room for a Triple Dice game session",
+      "type": "object",
+      "properties": {
+        "code": { "type": "string", "description": "Unique room code" },
+        "status": { "type": "string", "enum": ["waiting", "starting", "playing", "finished"], "description": "Current status of the room" },
+        "playerCount": { "type": "integer", "description": "Target number of players" },
+        "currentRound": { "type": "integer" },
+        "currentTurn": { "type": "integer" },
+        "phase": { "type": "string" },
+        "activePlayerIndex": { "type": "integer" },
+        "message": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "hostId": { "type": "string" }
+      },
+      "required": ["code", "status", "playerCount", "hostId"]
+    },
+    "Player": {
+      "title": "Player State",
+      "description": "State of a player in a room",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "name": { "type": "string" },
+        "totalScore": { "type": "integer" },
+        "roundScore": { "type": "integer" },
+        "prediction": { "type": "string" },
+        "isReady": { "type": "boolean" },
+        "dice": { "type": "array", "items": { "type": "object" } },
+        "selectedDiceIds": { "type": "array", "items": { "type": "string" } },
+        "lastCombination": { "type": "object" },
+        "setupRollValue": { "type": "integer", "description": "Value of 3 dice roll to determine order" }
+      }
+    }
+  },
+  "firestore": {
+    "/rooms/{roomId}": {
+      "schema": "Room",
+      "description": "Main room document"
+    },
+    "/rooms/{roomId}/players/{playerId}": {
+      "schema": "Player",
+      "description": "Players in the room"
+    }
+  }
+}
